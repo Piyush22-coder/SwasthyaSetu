@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-blue: #2563EB;
+  --secondary-teal: #0D9488;
+  --medical-green: #22C55E;
+  --medical-warning: #F59E0B;
+  --medical-error: #EF4444;
+  
+  /* Light Mode Variables */
+  --bg-primary: #F8FAFC;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --border-main: #E5E7EB;
+  --accent-primary: #2563EB;
+  --accent-secondary: #0D9488;
+  --shadow-card: 0 4px 20px -2px rgba(37, 99, 235, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: var(--border-main);
+}
+
+.dark {
+  --bg-primary: #0F172A;
+  --bg-sidebar: #111827;
+  --bg-card: #1E293B;
+  --text-primary: #F9FAFB;
+  --text-secondary: #CBD5F5;
+  --border-main: #374151;
+  --accent-primary: #3B82F6;
+  --accent-secondary: #14B8A6;
+  --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+  --glass-bg: rgba(30, 41, 59, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  body {
+    @apply font-['Inter'] antialiased;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+.glass-light, .glass-dark, .glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+  @apply rounded-xl transition-all duration-300;
+}
+
+/* Professional SaaS Cards */
+.premium-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  box-shadow: var(--shadow-card);
+  @apply rounded-2xl transition-all duration-300 overflow-hidden;
+}
+
+.premium-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+  box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary-light {
+  background-color: var(--primary-blue);
+  color: white;
+  @apply font-semibold py-2.5 px-6 rounded-lg transition-all duration-200 hover:bg-blue-700 hover:shadow-lg active:scale-95;
+}
+
+.btn-primary-dark {
+  background-color: var(--primary-blue);
+  color: white;
+  @apply font-semibold py-2.5 px-6 rounded-lg transition-all duration-200 hover:bg-blue-600 active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-white border border-slate-200 text-slate-700 font-semibold py-2.5 px-6 rounded-lg transition-all duration-200 hover:bg-slate-50 hover:border-slate-300 active:scale-95;
+}
+
+.gradient-text-light {
+  @apply text-blue-600; /* Professional medical blue instead of gradients */
+}
+
+.gradient-text-dark {
+  @apply text-blue-400;
+}
+
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -10;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+.particle-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 90%);
+  opacity: 1;
+}
+
+/* Sidebar Active State Indicator */
+.sidebar-indicator {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: var(--primary-blue);
+  border-radius: 4px 0 0 4px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400/20 rounded-full hover:bg-slate-400/30;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Professional Input Styles */
+input, select, textarea {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-main);
+  color: var(--text-primary);
+  @apply rounded-lg px-4 py-2 transition-all outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500;
+}
+
+.dark input, .dark select, .dark textarea {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  @apply focus:border-blue-400;
+}
